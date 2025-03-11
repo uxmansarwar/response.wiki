@@ -2,30 +2,31 @@
 
 ## Introduction
 
-Welcome to the **uxmansarwar/response** PHP package by **Uxman Sarwar**.
+Welcome to the **uxmansarwar/response** PHP package by **Uxman Sarwar** a ***Sr. PHP Developer***.
 
-This package helps you handle API responses efficiently in PHP applications. It simplifies how results, errors, and user inputs are returned in your responses.
+This package provides a structured approach to handling API responses in PHP applications. It simplifies response management by offering dynamic result storage, error handling, and user input retrieval in JSON and array formats.
 
 ### Developer Info
 - **Author:** Uxman Sarwar  
-- **GitHub:** [[github.com/uxmansarwar](https://github.com/uxmansarwar)]
-- **LinkedIn:** [[linkedin.com/in/uxmansarwar](https://www.linkedin.com/in/uxmansarwar)]
-- **Email:** [uxmansrwr@gmail.com] 
+- **GitHub:** [[github.com/uxmansarwar](https://github.com/uxmansarwar)](https://github.com/uxmansarwar)  
+- **LinkedIn:** [[linkedin.com/in/uxmansarwar](https://www.linkedin.com/in/uxmansarwar)](https://www.linkedin.com/in/uxmansarwar)  
+- **Email:** [[uxmansrwr@gmail.com](mailto:uxmansrwr@gmail.com)](mailto:uxmansrwr@gmail.com)  
 
 ---
 
 ## Features
 
-- Easy response handling
-- Support for results, errors, and user inputs
-- JSON and array output formats
-- Uses Singleton pattern for a single instance
+- Efficient response management with a singleton-based approach.
+- Dynamic storage for results and errors.
+- Automatic capturing of `$_GET`, `$_POST`, and JSON payloads.
+- Supports JSON, array, and custom key-value output formats.
+- Compatible with PHP 7.2 and above.
 
 ---
 
 ## Installation
 
-You can add this package to your PHP project using Composer:
+Install via Composer:
 
 ```bash
 composer require uxmansarwar/response
@@ -60,6 +61,7 @@ Response::error('Something went wrong');
 ```php
 echo Response::json();
 ```
+
 **Output:**
 ```json
 {
@@ -75,15 +77,16 @@ echo Response::json();
 ### 5. Return Response as Array
 
 ```php
-$responseArray = Response::array();
+$responseArray = Response::collection();
 ```
 
-### 6. Including User Input in Response
+### 6. Include User Input in Response
 
 ```php
 Response::input(true);
 echo Response::json();
 ```
+
 **Output:**
 ```json
 {
@@ -102,6 +105,7 @@ echo Response::json();
 Response::key('user')->result('User created successfully');
 Response::key('user')->error('Email already exists');
 ```
+
 **Output:**
 ```json
 {
@@ -132,10 +136,48 @@ Response::input(true);
 
 ### Singleton Pattern
 
-The `Response` class uses a Singleton pattern, which means only one instance is used throughout your application:
+The `Response` class implements the Singleton pattern, ensuring a single instance is used throughout your application:
 
 ```php
 $instance = Response::init();
+```
+
+### Using Collection Method
+
+Retrieve response data as an associative array:
+
+```php
+$response = Response::collection();
+```
+
+---
+
+## Testing
+
+This package supports automated testing with **PHPStan**, **PHP-CS-Fixer**, and **PestPHP**.
+
+### Install Development Dependencies
+
+```bash
+composer install --dev
+```
+
+### Run PHPStan Static Analysis
+
+```bash
+vendor/bin/phpstan analyse
+```
+
+### Run PestPHP Tests
+
+```bash
+vendor/bin/pest
+```
+
+### Run PHP-CS-Fixer to Ensure Code Formatting
+
+```bash
+vendor/bin/php-cs-fixer fix
 ```
 
 ---
@@ -144,7 +186,7 @@ $instance = Response::init();
 
 1. Fork the repository
 2. Create your feature branch (`git checkout -b feature/YourFeature`)
-3. Commit your changes (`git commit -m 'Add some feature'`)
+3. Commit your changes (`git commit -m 'feat: Add new feature'`)
 4. Push to the branch (`git push origin feature/YourFeature`)
 5. Create a new Pull Request
 
@@ -152,14 +194,14 @@ $instance = Response::init();
 
 ## License
 
-This project is open-source and available under the [[MIT License](https://github.com/uxmansarwar/response/blob/master/LICENSE)].
+This project is open-source and available under the [[MIT License](https://github.com/uxmansarwar/response/blob/master/LICENSE)](https://github.com/uxmansarwar/response/blob/master/LICENSE).
 
 ---
 
 ## Contact
 
-- **Email:** [uxmansrwr@gmail.com]
-- **GitHub:** [[Uxman Sarwar](https://github.com/uxmansarwar)]
-- **LinkedIn:** [[Uxman Sarwar](https://www.linkedin.com/in/uxmansarwar)]
+- **Email:** [[uxmansrwr@gmail.com](mailto:uxmansrwr@gmail.com)](mailto:uxmansrwr@gmail.com)  
+- **GitHub:** [[Uxman Sarwar](https://github.com/uxmansarwar)](https://github.com/uxmansarwar)  
+- **LinkedIn:** [[Uxman Sarwar](https://www.linkedin.com/in/uxmansarwar)](https://www.linkedin.com/in/uxmansarwar)  
 
 Thank you for using the **Response** package! 🚀
